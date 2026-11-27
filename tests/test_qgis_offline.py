@@ -17,6 +17,7 @@ from qgis.core import (QgsApplication, QgsFeature, QgsGeometry,  # noqa: E402
 
 app = QgsApplication([], True)
 app.initQgis()
+sys.path.append(os.path.join(QgsApplication.pkgDataPath(), "python", "plugins"))
 sys.path.append("/usr/share/qgis/python/plugins")
 import processing  # noqa: E402
 from processing.core.Processing import Processing  # noqa: E402
