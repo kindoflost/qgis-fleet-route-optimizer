@@ -1,0 +1,20 @@
+[general]
+name=Fleet Route Optimizer
+qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
+supportsQt6=True
+description=Multi-vehicle route optimization (VRP) with time windows and capacities, on real road driving times. Free, no API key.
+about=Plans routes for up to 25 vehicles and 200 stops from one depot: which stops each vehicle serves, in what order and when it arrives. Supports time windows, service minutes and up to three capacity limits per vehicle (e.g. boxes, weight, pallets). Outputs the ordered stops, one line per route following the roads, and the stops that could not be served. Runs as a Processing algorithm (background, cancelable, Model Builder and batch mode). Solved with Google OR-Tools on OpenStreetMap / OSRM driving times by the free Fleet Route Optimizer service at https://routing.kindoflost.com; stop coordinates are sent to that service and discarded within 15 minutes. No sign-up and no API key needed (an optional free key raises the per-IP limit). Results are the best routes found in the time allowed, not a proof of optimality; times are clock times on one day.
+version=0.1.0
+author=Mario Rappi (Kind of Lost)
+email=mario@kindoflost.com
+homepage=https://routing.kindoflost.com
+repository=https://github.com/kindoflost/qgis-fleet-route-optimizer
+tracker=https://github.com/kindoflost/qgis-fleet-route-optimizer/issues
+category=Analysis
+icon=icon.png
+tags=routing,vrp,vehicle routing,route optimization,network analysis,logistics,delivery,time windows,fleet,or-tools,osrm,processing
+hasProcessingProvider=yes
+experimental=False
+deprecated=False
+changelog=0.1.0 First release.
