@@ -50,7 +50,7 @@ class OptimizeRoutesAlgorithm(QgsProcessingAlgorithm):
     DEPOT_CLOSE = "DEPOT_CLOSE"
     TIME_LIMIT = "TIME_LIMIT"
     ROAD_SHAPES = "ROAD_SHAPES"
-    API_KEY = "API_KEY"
+    ACCESS_PARAM = "ACCESS"
     OUT_STOPS = "OUT_STOPS"
     OUT_ROUTES = "OUT_ROUTES"
     OUT_UNSERVED = "OUT_UNSERVED"
@@ -143,7 +143,7 @@ class OptimizeRoutesAlgorithm(QgsProcessingAlgorithm):
             self.ROAD_SHAPES, tr("Draw routes along roads (otherwise straight lines)"),
             defaultValue=True))
         adv.append(QgsProcessingParameterString(
-            self.API_KEY, tr("API key (optional; blank = use the key from plugin settings, if any)"),
+            self.ACCESS_PARAM, tr("API key (optional; blank = use the key from plugin settings, if any)"),
             optional=True))
         for p in adv:
             p.setFlags(p.flags() | compat.FLAG_ADVANCED)
@@ -184,7 +184,7 @@ class OptimizeRoutesAlgorithm(QgsProcessingAlgorithm):
         }
 
         settings = QgsSettings()
-        api_key = (self.parameterAsString(parameters, self.API_KEY, context) or "").strip() \
+        api_key = (self.parameterAsString(parameters, self.ACCESS_PARAM, context) or "").strip() \
             or (settings.value(SETTINGS_KEY_API, "") or "").strip()
         base_url = (settings.value(SETTINGS_KEY_URL, "") or "").strip() or DEFAULT_BASE_URL
         client = RouteClient(
